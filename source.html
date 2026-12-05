@@ -91,6 +91,9 @@ cite{font-style:normal}
 .cal{position:relative;height:34px;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:3px;margin:6px 0 4px}
 .cal i{position:absolute;top:0;bottom:0}
 .cal .f{background:var(--alert)}.cal .p{background:color-mix(in srgb,var(--muted) 45%,transparent)}.cal .u{background:repeating-linear-gradient(45deg,transparent 0 3px,color-mix(in srgb,var(--ink) 35%,transparent) 3px 4px)}
+.cal.cal2{height:20px;margin-top:4px}
+.cal .o{background:var(--ink)}.cal .r{background:color-mix(in srgb,var(--ink) 40%,transparent)}
+.calh{font:400 12px var(--font-mono);color:var(--muted);margin:10px 0 0!important}
 .calm{display:flex;justify-content:space-between;font:400 11.5px var(--font-mono);color:var(--muted)}
 .key{display:flex;flex-wrap:wrap;gap:4px 16px;font:400 13px var(--font-display);margin:6px 0 0}
 .key i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:middle}
@@ -419,11 +422,16 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <h3>Töökindlus aastate kaupa</h3>
 <div class="yr" id="styr"></div>
 <p class="fine" style="margin-top:8px">Punane katkendjoon on projekteeritud 92%. 2018. aasta näitaja hõlmab augustit kuni detsembrit. Seisak odavate hindade tõttu loetakse töövalmis ajaks: 2020. aasta näitaja sisaldab 87 sellist päeva. Allikad: Riigikontroll (2018–2023), Eesti Energia aastaaruanne (2024), Enefit Power ERR-is (2025).</p>
-<h3>2026: päevad, mil jaam elektrit ei tootnud</h3>
+<h3>2026: toodang ja turuteated</h3>
+<p class="calh">Päevad, mil jaam elektrit ei tootnud</p>
 <div class="cal" id="stcal"></div>
+<p class="calh">Turuteadetes kuulutatud võimsus</p>
+<div class="cal cal2" id="stdecl"></div>
 <div class="calm"><span>jaan</span><span>veebr</span><span>märts</span><span>apr</span><span>mai</span><span>juuni</span><span>juuli</span><span>aug</span><span>sept</span><span>okt</span><span>nov</span><span>dets</span></div>
 <div class="key"><span><i style="background:var(--alert)"></i>rike, umbes 86 päeva</span><span><i style="background:color-mix(in srgb,var(--muted) 45%,transparent)"></i>plaaniline remont, 87 päeva</span><span><i style="background:repeating-linear-gradient(45deg,transparent 0 3px,color-mix(in srgb,var(--ink) 35%,transparent) 3px 4px)"></i>põhjus avaldamata, 24 päeva</span></div>
+<div class="key"><span><i style="background:var(--ink)"></i>kättesaamatu (alla 50 MW), 4141 tundi</span><span><i style="background:color-mix(in srgb,var(--ink) 40%,transparent)"></i>piiratud (50–249 MW), 199 tundi</span></div>
 <p class="fine" style="margin-top:8px">Kokku 197 päeva 338-st kuni 4. detsembrini. Allikad: ENTSO-E tootmisandmed (auvere.ee kaudu), ERR. Veebruari lühikese seisaku kuupäevad on ligikaudsed. Toodanguta päev ei tähenda alati riket: kevadel seisab jaam ka odavate hindade tõttu.</p>
+<p class="fine">Alumine riba näitab, mida käitaja turuteadetes jaama võimsuse kohta kuulutas. 1. jaanuarist 4. detsembrini oli jaam turuteadete järgi kättesaamatu 4141 tundi ehk 51% ajast ja piiratud võimsusega 199 tundi ehk umbes 2% ajast. Toodanguta päevi oli 58%. Vahe tuleb peamiselt päevadest, mil jaam ei töötanud, kuigi turuteadet selle kohta ei olnud: aprilli lõpus ja mai alguses, augustis pärast pikka remonti, septembris ja oktoobri alguses. Päevadel, mille põhjus on avaldamata, oli jaam turuteadete järgi peaaegu kogu aeg töövalmis: ainult 5. oktoobril oli 16-tunnine plaanilise hoolduse teade. Allikas: Nord Pooli turuteated.</p>
 <h3>Toodang</h3>
 <div class="yr" id="stout"></div>
 <p class="fine" style="margin-top:8px">2,2 TWh on Eesti Energia 2018. aastal avaldatud aastane tootmisvõime. 2,37 TWh on arvutuslik ülempiir: 270 MW × 8760 tundi. 2025. aasta 985 GWh on sellest ülempiirist umbes 42% (arvutatud). Allikad: ERR 2018 ja 2026.</p>
@@ -1256,6 +1264,9 @@ $('#styr').innerHTML=AV.map(([y,v])=>`<span>${y}</span><span class="t"><i style=
 const doy=(m,d)=>[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d-1;
 const CAL=[['f',1,9,2,5],['f',2,26,3,1],['u',4,22,5,6],['p',5,23,8,18],['f',8,20,9,4],['u',9,17,9,22],['u',10,2,10,7],['f',10,8,11,13],['f',11,30,12,4]];
 $('#stcal').innerHTML=CAL.map(([c,m1,d1,m2,d2])=>`<i class="${c}" style="left:${doy(m1,d1)/365*100}%;width:${(doy(m2,d2)-doy(m1,d1)+1)/365*100}%"></i>`).join('')+`<i style="left:${doy(12,4)/365*100}%;width:0;border-left:2px solid var(--ink)"></i>`;
+/* declared availability of the unit in 2026, from Nord Pool's market messages (tools/declared_2026.py): [first hour of the year, hours, 'o' unavailable / 'r' reduced] */
+const DECL=[[76,3,"o"],[79,5,"r"],[202,659,"o"],[861,4,"r"],[865,2,"o"],[867,5,"r"],[1345,67,"o"],[1412,4,"r"],[1418,47,"o"],[1465,4,"r"],[1772,9,"o"],[1781,3,"r"],[2338,9,"o"],[2378,5,"o"],[2383,9,"r"],[2660,3,"r"],[3002,3,"o"],[3005,3,"r"],[3008,2,"o"],[3010,5,"r"],[3037,9,"o"],[3046,3,"r"],[3132,31,"r"],[3189,4,"r"],[3224,6,"r"],[3409,4,"r"],[3413,1980,"o"],[5524,20,"r"],[5544,368,"o"],[5983,57,"r"],[6060,20,"r"],[6106,4,"r"],[6648,16,"o"],[6742,859,"o"],[7601,1,"r"],[7602,4,"o"],[7606,4,"r"],[8013,99,"o"]];
+$('#stdecl').innerHTML=DECL.map(([h,n,c])=>`<i class="${c}" style="left:${h/8760*100}%;width:${n/8760*100}%"></i>`).join('')+`<i style="left:${doy(12,4)/365*100}%;width:0;border-left:2px solid var(--alert)"></i>`;
 $('#stout').innerHTML=[['Arvutuslik ülempiir',2.37],['Tootmisvõime (2018)',2.2],['Toodang 2025',.985]].map(([l,v])=>`<span style="grid-column:1/3;display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center"><span>${l}</span><span class="t"><i style="width:${v/2.37*100}%"></i></span></span><span class="n">${String(v).replace('.',',')} TWh</span>`).join('');
 function openStats(){gl.hidden=true;$('#stats').hidden=false;$('#stx').focus();}
 $('#stx').onclick=()=>$('#stats').hidden=true;$('#stats').addEventListener('click',e=>{if(e.target.id==='stats')$('#stats').hidden=true;});
