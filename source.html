@@ -1113,7 +1113,7 @@ CL.forEach((c,i)=>$('#cl'+i).querySelectorAll('button').forEach(b=>b.onclick=()=
   if(right)score.r5++;if(++r5n===CL.length)done.r5=1;upd();clearSt();setSt(c.p,'show');focus(c.p);
 }));
 $('#again').onclick=()=>location.reload();
-{const N=$('#note'),shut=()=>{if(N.hidden)return;N.hidden=true;const b=document.querySelector('[data-go="r1"]');if(b)b.focus();};$('#noteok').onclick=shut;N.addEventListener('click',e=>{if(e.target===N)shut();});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();});requestAnimationFrame(()=>$('#noteok').focus());}
+{const N=$('#note'),shut=()=>{if(N.hidden)return;N.hidden=true;const b=document.querySelector('[data-go="r1"]');if(b)b.focus({preventScroll:true});};$('#noteok').onclick=shut;N.addEventListener('click',e=>{if(e.target===N)shut();});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();});requestAnimationFrame(()=>$('#noteok').focus());}
 
 /* ---------- glossary and statistics ---------- */
 const GL=[
