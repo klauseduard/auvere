@@ -8,6 +8,10 @@ An hour is unavailable below 50 MW and reduced from 50 to 249 MW. The page draws
 hours, merged into runs: [first hour of the year, number of hours]. The reduced hours are rare (about 2%
 of 2026) and invisible at the scale of a year, so the script only counts them, for the text.
 
+A second array lists the messages that declared the unit unavailable for at least 12 hours of 2026:
+[first day, last day (Tallinn, D.MM), unavailable hours, reason code (1 failure, 2 foreseen maintenance),
+reason as published, message id, version]. Shorter messages are only counted.
+
 Usage: python3 -I tools/declared_2026.py <last day, YYYY-MM-DD>
 """
 import datetime as dt
@@ -36,8 +40,9 @@ def fetch():
 def main():
     last = dt.date.fromisoformat(sys.argv[1])
     parse = lambda t: dt.datetime.strptime(t[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=UTC)
+    messages = fetch()
     periods = [(parse(p["eventStart"]), parse(p["eventStop"]), p["availableCapacity"])
-               for m in fetch() for g in m.get("generationUnits") or [] if g.get("eic") == UNIT
+               for m in messages for g in m.get("generationUnits") or [] if g.get("eic") == UNIT
                for p in g["timePeriods"]]
     t = dt.datetime(2026, 1, 1, tzinfo=TZ).astimezone(UTC)
     end = dt.datetime.combine(last + dt.timedelta(days=1), dt.time(), TZ).astimezone(UTC)
@@ -58,6 +63,36 @@ def main():
         i = j
     print("const DECL=" + json.dumps(segs, separators=(",", ":")) + ";")
     print(f"// hours {len(states)}: unavailable {states.count('o')}, reduced {states.count('r')}, full or no message {states.count('f')}")
+
+    # the messages behind the unavailable hours
+    t0 = dt.datetime(2026, 1, 1, tzinfo=TZ).astimezone(UTC)
+    rows, short, short_h = [], 0, 0
+    for m in messages:
+        hours = []
+        for g in m.get("generationUnits") or []:
+            if g.get("eic") != UNIT:
+                continue
+            for p in g["timePeriods"]:
+                if p["availableCapacity"] >= OFF:
+                    continue
+                a, b = max(parse(p["eventStart"]), t0), min(parse(p["eventStop"]), end)
+                t = a.replace(minute=0, second=0)
+                while t < b:
+                    if t + dt.timedelta(minutes=30) >= a and t + dt.timedelta(minutes=30) < b:
+                        hours.append(t)
+                    t += dt.timedelta(hours=1)
+        if not hours:
+            continue
+        if len(hours) < 12:
+            short += 1
+            short_h += len(hours)
+            continue
+        d = lambda x: x.astimezone(TZ).strftime("%-d.%m")
+        rows.append([d(min(hours)), d(max(hours)), len(hours), m.get("reasonCode"),
+                     " ".join(m["unavailabilityReason"].split()), m["messageId"], m["version"]])
+    rows.sort(key=lambda r: (int(r[0].split(".")[1]), int(r[0].split(".")[0])))
+    print("const UMMS=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";")
+    print(f"// messages listed {len(rows)}, hours {sum(r[2] for r in rows)}; shorter messages {short}, hours {short_h}")
 
 
 if __name__ == "__main__":

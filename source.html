@@ -96,6 +96,10 @@ cite{font-style:normal}
 .calh{font:400 12px var(--font-mono);color:var(--muted);margin:10px 0 0!important}
 @media(max-width:560px){.calm span{font-size:0}.calm span::after{content:attr(data-s);font-size:11.5px}}
 .sah{font:800 17px var(--font-display);margin:20px 0 6px}
+.umms{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:9px;font:400 14px/1.4 var(--font-display)}
+.umms a{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;text-underline-offset:3px}
+.umms .k{font-weight:700}.umms .k.f{color:var(--alert)}
+.umms q{display:block;quotes:none;font:400 12.5px/1.45 var(--font-mono);color:var(--muted);margin-top:2px}
 .seealso{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;font:400 14.5px/1.45 var(--font-display)}
 .seealso a{color:var(--ink);font-weight:700;text-underline-offset:3px}
 .calm{display:flex;justify-content:space-between;font:400 11.5px var(--font-mono);color:var(--muted)}
@@ -442,6 +446,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="key"><span><i style="background:var(--ink)"></i>kättesaamatu (alla 50 MW), 4141 tundi</span></div>
 <p class="fine" style="margin-top:8px">Kokku 197 päeva 338-st kuni 4. detsembrini. Allikad: ENTSO-E tootmisandmed (auvere.ee kaudu), ERR. Veebruari lühikese seisaku kuupäevad on ligikaudsed. Toodanguta päev ei tähenda alati riket: kevadel seisab jaam ka odavate hindade tõttu.</p>
 <p class="fine">Alumine riba näitab tunde, mil käitaja oli jaama turuteates kättesaamatuks kuulutanud: 1. jaanuarist 4. detsembrini kokku 4141 tundi ehk 51% ajast. Lisaks oli võimsus turuteadete järgi piiratud 199 tundi. Päevadel, mille põhjus on avaldamata, oli jaam turuteadete järgi peaaegu kogu aeg töövalmis: ainult 5. oktoobril oli 16-tunnine plaanilise hoolduse teade. Allikas: Nord Pooli turuteated.</p>
+<h3>2026. aasta turuteated</h3>
+<p class="fine">Teated, milles käitaja kuulutas jaama vähemalt 12 tunniks kättesaamatuks. Iga teate liigi, rike või hooldus, ja põhjuse on märkinud käitaja ise; põhjus on siin originaalkeeles. Kuupäeval klõpsates avaneb teade Nord Pooli lehel.</p>
+<ul class="umms" id="umms"></ul>
+<p class="fine">Lisaks oli kuus lühemat teadet, kokku 40 tundi. Teate tekst ei pruugi kattuda avalike selgitustega: oktoobri teates on põhjuseks „internal thermal imbalance”, Enefit Poweri avalikes selgitustes tuhalasketorude defektid. Allikas: Nord Pooli turuteated.</p>
 <h3>Toodang</h3>
 <div class="yr" id="stout"></div>
 <p class="fine" style="margin-top:8px">2,2 TWh on Eesti Energia 2018. aastal avaldatud aastane tootmisvõime. 2,37 TWh on arvutuslik ülempiir: 270 MW × 8760 tundi. 2025. aasta 985 GWh on sellest ülempiirist umbes 42% (arvutatud). Allikad: ERR 2018 ja 2026.</p>
@@ -1284,6 +1292,12 @@ $('#stcal').innerHTML=CAL.map(([c,m1,d1,m2,d2])=>`<i class="${c}" style="left:${
 /* hours of 2026 in which the operator declared the unit unavailable, from Nord Pool's market messages (tools/declared_2026.py): [first hour of the year, hours] */
 const DECL=[[76,3],[202,659],[865,2],[1345,67],[1418,47],[1772,9],[2338,9],[2378,5],[3002,3],[3008,2],[3037,9],[3413,1980],[5544,368],[6648,16],[6742,859],[7602,4],[8013,99]];
 $('#stdecl').innerHTML=DECL.map(([h,n])=>`<i class="o" style="left:${h/8760*100}%;width:${n/8760*100}%"></i>`).join('')+`<i style="left:${doy(12,4)/365*100}%;width:0;border-left:2px solid var(--alert)"></i>`;
+/* the messages behind those hours (tools/declared_2026.py): [first day, last day, unavailable hours, reason code 1 failure / 2 maintenance, reason as published, id, version] */
+const UMMS=[["9.01","6.02",661,1,"Failure in the boiler secondary systems","c8215691-32f8-4346-a313-8fb0b376f04e",17],["26.02","28.02",67,1,"Start-up procedures are being initiated,","20539d90-f658-4aad-91df-edb746463c91",6],["1.03","3.03",47,1,"The production facility maintenance works of the turbine have been completed, and start-up procedures are being initiated. The production unit is not available to provide ancillary services to Baltic balancing capacity market and FRR energy markets due to start-up works up to 04.03.2026 00:00","b49268aa-4cae-4c69-8a19-7817ca59ca81",7],["23.05","13.08",1980,2,"To reach full operational capacity, the unit requires a start-up period up to 7 days due to refractory dry-out and subsequent cleaning of plugged boiler water and condensate pumps filters. Consequently, the production unit will not be available for Baltic balancing services and for participation in wholesale SDAC and SIDC market orders immediately after the event stop time. The exact unit start-up date depends on market conditions.","8f592a30-c751-4cbd-b148-39e587de5689",11],["20.08","4.09",368,1,"The production unit is not able to provide ancillary services to the Baltic balancing capacity market until 06.09.2026 00:00 CET due to unit start-up activities and stabilization of the operating mode.","2195d020-7de6-4011-a9f7-8c25903175cb",4],["5.10","5.10",16,2,"Required maintenance of the secondary equipment of the boiler","addb8f0f-bb6f-4a33-920d-2321aa35a898",2],["8.10","13.11",863,1,"Restriction for start-up and operation of the turbine due to internal thermal imbalance","0820fbe4-dc12-433f-ae29-c3a8327b297c",8],["30.11","4.12",99,1,"Leakage in the boiler Auvere primary superheater","f4df0e17-6346-4edd-b328-7cea430a5021",3]];
+$('#umms').replaceChildren(...UMMS.map(([d1,d2,h,code,why,id,v])=>{const li=document.createElement('li'),a=document.createElement('a'),k=document.createElement('span'),q=document.createElement('q');
+  a.href=`https://umm.nordpoolgroup.com/#/messages/${id}/${v}`;a.target='_blank';a.rel='noopener';a.textContent=d1===d2?d1:d1+'–'+d2;
+  k.className='k'+(code===1?' f':'');k.textContent=code===1?'rike':'hooldus';q.textContent=why;
+  li.append(a,` · ${h} tundi · `,k,q);return li;}));
 $('#stout').innerHTML=[['Arvutuslik ülempiir',2.37],['Tootmisvõime (2018)',2.2],['Toodang 2025',.985]].map(([l,v])=>`<span style="grid-column:1/3;display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center"><span>${l}</span><span class="t"><i style="width:${v/2.37*100}%"></i></span></span><span class="n">${String(v).replace('.',',')} TWh</span>`).join('');
 function openStats(){gl.hidden=true;$('#stats').hidden=false;$('#stx').focus();}
 $('#stx').onclick=()=>$('#stats').hidden=true;$('#stats').addEventListener('click',e=>{if(e.target.id==='stats')$('#stats').hidden=true;});
