@@ -19,8 +19,8 @@ Corrections are welcome as issues in this repository.
 
 ## Contents
 
-- `source.html`: the game as one HTML page. The artifact on claude.ai is the
-  reference copy, and this file holds the same page.
+- `source.html`: the game as one HTML page. It was first written as an artifact
+  on claude.ai; this file is now the source.
 - `build.py`: builds `site/` from `source.html`. It replaces the page's
   references to Google Fonts and to two CDNs with the local copies in
   `vendor-dl/`, so that a visitor's browser contacts no host other than the one
