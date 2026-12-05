@@ -47,6 +47,9 @@ make parts of it outdated:
 - `server/fetch_status.py`: a script for the author's server. Every 15 minutes it
   writes `status.json` from Nord Pool's public market messages, and the game
   shows that status in its header where the file exists.
+- `tools/declared_2026.py`: generates the data for the strip „Turuteadete järgi
+  kättesaamatu” in the statistics: the hours of 2026 in which Nord Pool's market
+  messages declared Auvere's unit unavailable.
 - `share/`: the picture for link previews (`share-2026-12-05.jpg`), the picture
   for the author's site index (`auvere.webp`) and the scripts that rendered
   them from the live page.

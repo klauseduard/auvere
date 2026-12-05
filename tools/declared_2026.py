@@ -4,8 +4,9 @@
 Source: Nord Pool's public market message API (https://ummapi.nordpoolgroup.com), valid messages only
 (cancelled ones are excluded) in their latest version. For every hour of 2026 in Tallinn time, the
 declared capacity is the lowest that any message gives for that hour, and 270 MW without a message.
-An hour is unavailable below 50 MW and reduced from 50 to 249 MW; consecutive hours of the same state
-are merged. Output: [first hour of the year, number of hours, 'o' unavailable or 'r' reduced], plus totals.
+An hour is unavailable below 50 MW and reduced from 50 to 249 MW. The page draws only the unavailable
+hours, merged into runs: [first hour of the year, number of hours]. The reduced hours are rare (about 2%
+of 2026) and invisible at the scale of a year, so the script only counts them, for the text.
 
 Usage: python3 -I tools/declared_2026.py <last day, YYYY-MM-DD>
 """
@@ -52,8 +53,8 @@ def main():
         j = i
         while j < len(states) and states[j] == states[i]:
             j += 1
-        if states[i] != "f":
-            segs.append([i, j - i, states[i]])
+        if states[i] == "o":
+            segs.append([i, j - i])
         i = j
     print("const DECL=" + json.dumps(segs, separators=(",", ":")) + ";")
     print(f"// hours {len(states)}: unavailable {states.count('o')}, reduced {states.count('r')}, full or no message {states.count('f')}")

@@ -51,8 +51,9 @@ def main():
             if not periods:
                 continue
             end = max(p[1] for p in periods)   # the message as a whole ends when its last period ends
+            begin = min(p[0] for p in periods)   # and begins when its first period begins
             for start, stop, mw in periods:
-                entry = {"mw": mw, "start": start, "stop": stop, "end": end, "m": m}
+                entry = {"mw": mw, "start": start, "stop": stop, "begin": begin, "end": end, "m": m}
                 if start <= now < stop:
                     current.append(entry)
                 elif start > now:
@@ -68,7 +69,7 @@ def main():
             "availableMW": c["mw"],
             "kind": "failure" if m.get("unavailabilityType") == 1 else "planned",
             "reason": (m.get("unavailabilityReason") or "").strip()[:200],
-            "since": iso(min(e["start"] for e in current if e["m"] is m)),
+            "since": iso(c["begin"]),   # when the binding message began, not only its current step
             "until": iso(c["end"]),
             "messageUrl": f"https://umm.nordpoolgroup.com/#/messages/{m['messageId']}/{m['version']}",
         })
