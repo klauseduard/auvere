@@ -116,6 +116,7 @@ def main():
     shutil.copy(ROOT / "share" / SHARE_IMAGE, SITE / SHARE_IMAGE)
     # The MIT licence (Three.js) and the SIL Open Font License (fonts) require their texts to travel with the files.
     shutil.copytree(VENDOR / "licenses", SITE / "licenses")
+    shutil.copytree(ROOT / "img", SITE / "img")   # photographs that the page shows, each credited in its caption
     (SITE / "index.html").write_text(html, encoding="utf-8")
     print(f"built {SITE}")
 
