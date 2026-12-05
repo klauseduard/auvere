@@ -250,7 +250,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <p>Mudelil on ka teisi vaateid. Välisel soojusvahetil on sisevaade: klõpsa müüritisel või torukimbul ja vali „Ava sisevaade”. Vasakul ülal olev „Ida-Virumaa” viib laiemasse vaatesse, kus on näha, kust kütus tuleb ja kuhu jäägid lähevad.</p>
 <div class="ctl"><button class="btn pri" type="button" data-go="r1">Alusta mängu</button><button class="btn" type="button" data-stat>Statistika: tegelik tööaeg</button><button class="btn" type="button" data-stat2>Statistika: Eesti elektrisüsteem</button></div>
 <p class="fine">Punktiirjoonega alla joonitud sõnadel on seletus: klõpsa sõnal.</p>
-<div class="ev"><p class="y"><b>Tõendatud</b><span>Üks katel, üks turbiin, neli välist soojusvahetit ja kaks tolmufiltrit: keskkonnaloa register, Eesti Energia ja Alstomi 2012. aasta artikkel. Neli tsüklonit, kolde temperatuur, osade nimetused ja toitevee temperatuur: TalTechi lõputööd (2015 ja 2024). Naaberjaamade kolde mõõtmed: ajakiri Oil Shale (2005). Mudeli osade kaartidel olevad sündmused: Enefit Poweri avaldused ERR-is ja Postimehes.</span></p><p class="n"><b>Lihtsustatud</b><span>Mõõtmed, torude kulg ja osade paigutus on illustratiivsed. Nelja tsükloni asemel on mudelis üks ja neljast välisest soojusvahetist on näidatud üks.</span></p></div>
+<div class="ev"><p class="y"><b>Tõendatud</b><span>Üks katel, üks turbiin, neli välist soojusvahetit ja kaks tolmufiltrit: keskkonnaloa register, Eesti Energia ja Alstomi 2012. aasta artikkel. Neli tsüklonit, kolde temperatuur, osade nimetused ja toitevee temperatuur: TalTechi lõputööd (2015 ja 2024). Naaberjaamade kolde mõõtmed: ajakiri Oil Shale (2005). Mudeli osade kaartidel olevad sündmused: Enefit Poweri avaldused ERR-is ja Postimehes ning Postimehe reportaaž nurgakivi panekust (5. mai 2012).</span></p><p class="n"><b>Lihtsustatud</b><span>Mõõtmed, torude kulg ja osade paigutus on illustratiivsed. Nelja tsükloni asemel on mudelis üks ja neljast välisest soojusvahetist on näidatud üks.</span></p></div>
 <p class="fine">Mudel on lihtsustatud. See järgib Alstomi avaldatud üldpaigutust, mis kehtib selles suuruses keevkihtkatelde kohta. Auvere enda tööjoonised pole avalikud, nii et mõõtmed ja torude asukohad on illustratiivsed.</p>
 </section>
 
@@ -504,6 +504,8 @@ part('bag','kottfilter','kottfilter',[46,11,4],40,'Kottfilter on teine tolmufilt
 part('stack','korsten','korsten',[54,55,0],95,'25. märtsil 2026 tabas korstent Venemaalt lennanud droon. Jaam seisis sel ajal. Korsten vaadati üle ja parandati suvise remondi ajal.');
 part('turbine','turbiin','turbiin',[4,9,24],42,'Üks turbiin, mida toidab üks katel. Kui katel seisab, seisab ka turbiin.');
 part('gen','generaator','generaator',[24,1.5,27.5],42,'Generaatori brutovõimsus on 300 MW, võrku läheb umbes 270 MW.');
+/* a hidden part: the cornerstone. Background history that gives no points; its name shows only under the pointer or once it has been found */
+part('nurgakivi','nurgakivi','nurgakivi',[-15,3.4,4],30,'Jaama nurgakivi pandi 4. mail 2012. Postimehe järgi läksid nurgakivi urni värsked ajalehed Postimees ja Põhjarannik, viieeurone ning toonase majandusministri Juhan Partsi kollane lips. Teised panid urni nimekaardi, Partsil seda kaasas polnud. „Mul on mitu last, nad saavad lipsu järele tulla,” ütles Parts. Mõni päev varem leidsid ehitajad jaama vundamendiaugust 12 miini ja kohal käisid demineerijad. Nurgakivi asukoht ja välimus mudelis on välja mõeldud.');P.nurgakivi.egg=1;
 part('narvaA','Narva katel A','Narva katel A',[-12,29,-34],60,'Vanema Narva ploki üks kahest katlast.',{grp:nar});
 part('narvaB','Narva katel B','katel B',[0,29,-34],60,'Vanema Narva ploki teine katel.',{grp:nar});
 part('narvaT','Narva turbiin','Narva turbiin',[21,9.5,-34],50,'Turbiin, mida toidavad kaks katelt.',{grp:nar});
@@ -529,6 +531,12 @@ box('bag',2,2,2,40.5,5,0);box('bag',7,9,7,45,4.5,0);
 box('stack',4.5,2,2,50.75,5,0);add('stack',new THREE.CylinderGeometry(1.6,2.4,52,22),[54,26,0]);
 box('turbine',15,2,6,13,1,22);add('turbine',new THREE.CylinderGeometry(2,3.6,10,22),[10,4.5,22],{rot:[0,0,Math.PI/2]});
 add('gen',new THREE.CylinderGeometry(3,3,8,22),[22,4.5,22],{rot:[0,0,Math.PI/2]});pipe('gen',[15,4.5,22],[18,4.5,22],.5);
+/* the cornerstone sits in the front right corner of the furnace base; its year is drawn in ink, so it follows the theme */
+box('nurgakivi',2.6,1.5,2.6,-15,.75,4);
+const yc=document.createElement('canvas');yc.width=256;yc.height=128;const yearT=new THREE.CanvasTexture(yc);
+function drawYear(){const g=yc.getContext('2d');g.clearRect(0,0,256,128);g.globalAlpha=.6;g.fillStyle='#'+C.ink.getHexString();g.font='700 86px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('2012',128,68);yearT.needsUpdate=true;}
+add('nurgakivi',new THREE.PlaneGeometry(2.3,1.15),[-15,.78,5.33],{mat:new THREE.MeshBasicMaterial({map:yearT,transparent:true,depthWrite:false}),noEdge:true}).castShadow=false;
+if(document.fonts&&document.fonts.load)document.fonts.load('700 86px "JetBrains Mono"','2012').then(drawYear,()=>{});
 box('narvaA',8,26,7,-12,13,-34);box('narvaB',8,26,7,0,13,-34);
 add('narvaT',new THREE.CylinderGeometry(2,3.6,10,22),[16,4.5,-34],{rot:[0,0,Math.PI/2]});add('narvaT',new THREE.CylinderGeometry(3,3,8,22),[27,4.5,-34],{rot:[0,0,Math.PI/2]});box('narvaT',24,2,6,21,1,-34);
 
@@ -815,7 +823,7 @@ function tint(p){
   p.edge.color.copy(p.st==='leak'?C.alert:(p.st&&p.st!=='bad')||p.id===hov?C.violet:p.st==='bad'?C.muted:C.ink);
 }
 function paint(){
-  readC();mkGrid();drawHatch();floorM.color.copy(C.plate);tubeMat.color.copy(C.teal);
+  readC();mkGrid();drawHatch();drawYear();floorM.color.copy(C.plate);tubeMat.color.copy(C.teal);
   const COL={ash:C.violet,gas:C.amber,steam:C.teal,fuel:C.ink,wood:C.muted,pow:C.plate};for(const k in flowMat)flowMat[k].color.copy(COL[k.split('B')[0]]);for(const k in lineMat)lineMat[k].color.copy(COL[k]);
   regPaint();
   beds.forEach(b=>b.m.material.color.copy(C.violet));leakMat.color.copy(C.alert);jetMat.color.copy(C.ink);
@@ -844,7 +852,7 @@ function place(){
   FV.forEach(f=>{const q=mode==='ee'?pos(f.p):null;f.e.style.display=q?'':'none';if(!q)return;if(!f.w){f.w=f.e.offsetWidth;f.h=f.e.offsetHeight;}
     f.e.style.transform=`translate(${q[0]}px,${q[1]}px) translate(-50%,-50%)`;placed.push([q[0]-f.w/2-2,q[1]-f.h/2-2,q[0]+f.w/2+2,q[1]+f.h/2+2]);});
   const items=[];
-  for(const id in P){const p=P[id],show=namesOn&&shown(p.grp);if(!show){p.el.style.display='none';continue;}
+  for(const id in P){const p=P[id],show=namesOn&&shown(p.grp)&&(!p.egg||p.found||hov===id);if(!show){p.el.style.display='none';continue;}
     tmp.copy(p.a).project(cam);if(tmp.z>1||Math.abs(tmp.x)>1.1||Math.abs(tmp.y)>1.1){p.el.style.display='none';continue;}
     if(!p.w){p.el.style.display='';p.w=p.el.offsetWidth;p.h=p.el.offsetHeight;}
     items.push({p,id,x:(tmp.x*.5+.5)*w,y:(-tmp.y*.5+.5)*h,r:(hov===id?8:0)+(p.st?4:0)+(TOP.includes(id)?2:0)});}
@@ -895,6 +903,7 @@ function card(id){const p=P[id];$('#cardh').textContent=p.name[0].toUpperCase()+
   $('#cardgo').innerHTML=D?`<button class="btn pri" type="button" id="deep">${D[0]}</button>`:'';if(D)$('#deep').onclick=D[1];}
 $('#cardx').onclick=()=>$('#card').hidden=true;
 function clickPart(id){
+  if(P[id].egg){P[id].found=1;focus(id);card(id);return;}   // the cornerstone opens its card in every round and is never an answer, so a click on it costs no points
   if(P[id].grp===hxd){focus(id);card(id);return;}
   if(P[id].grp===rgL)return r7click(id);
   if(P[id].grp===eeL)return r8click(id);

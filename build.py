@@ -2,9 +2,19 @@
 """Build site/ from an artifact HTML file: replace the CDN and Google Fonts
 references with the local copies in vendor-dl/, so the page contacts no other host.
 
-Usage: python3 -I build.py <artifact.html>
+Usage:
+  python3 -I build.py source.html           build site/ from the page in the repository
+  python3 -I build.py --import <file.html>  first write source.html from a file downloaded from the artifact, then build
+
+The Artifact tool of Claude Code wraps a page that it publishes in a document skeleton of its own:
+one line before the page and "</body></html>" after it. A file downloaded from the artifact after
+such a publish holds a document inside a document. --import removes that skeleton, so source.html
+is always the page alone. This matters twice: publishing a wrapped file would wrap it again, and a
+build from a wrapped file would put the link preview tags into the outer <body>, where Facebook
+does not read them.
 """
 import pathlib
+import re
 import shutil
 import sys
 
@@ -56,8 +66,34 @@ def share_tags():
     return "\n".join(tags)
 
 
+WRAP_HEAD = re.compile(r"\A\s*<!doctype html>\s*<html[^>]*>\s*<head>.*?</head>\s*<body[^>]*>\s*(?=<!doctype html>)", re.I | re.S)
+WRAP_TAIL = re.compile(r"\n?</body>\s*</html>\s*\Z", re.I)
+
+
+def unwrap(html):
+    """Return the page without the publish skeleton around it. A page that has none comes back unchanged."""
+    while True:
+        m = WRAP_HEAD.match(html)
+        if not m:
+            return html
+        inner, n = WRAP_TAIL.subn("", html[m.end():], count=1)
+        if n != 1 or not inner.rstrip().lower().endswith("</html>"):
+            sys.exit("the file starts with a publish skeleton, but its end does not match one; inspect the file by hand")
+        html = inner
+
+
 def main():
-    html = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
+    args = sys.argv[1:]
+    if len(args) == 2 and args[0] == "--import":
+        html = unwrap(pathlib.Path(args[1]).read_text(encoding="utf-8"))
+        (ROOT / "source.html").write_text(html, encoding="utf-8")
+        print(f"wrote {ROOT / 'source.html'} from {args[1]}")
+    elif len(args) == 1 and not args[0].startswith("-"):
+        html = pathlib.Path(args[0]).read_text(encoding="utf-8")
+        if unwrap(html) != html:
+            sys.exit(f"{args[0]} has the publish skeleton around the page; import it with: python3 -I build.py --import {args[0]}")
+    else:
+        sys.exit(__doc__)
     for old, new in REPLACE:
         if html.count(old) != 1:
             sys.exit(f"expected exactly one occurrence of {old[:80]!r}; the artifact changed its external resources, "

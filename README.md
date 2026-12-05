@@ -19,8 +19,8 @@ Corrections are welcome as issues in this repository.
 
 ## Contents
 
-- `source.html`: the game as one HTML page. It is edited as an artifact on
-  claude.ai and exported here; do not edit it by hand.
+- `source.html`: the game as one HTML page. The artifact on claude.ai is the
+  reference copy, and this file holds the same page.
 - `build.py`: builds `site/` from `source.html`. It replaces the page's
   references to Google Fonts and to two CDNs with the local copies in
   `vendor-dl/`, so that a visitor's browser contacts no host other than the one
@@ -40,6 +40,14 @@ python3 -I build.py source.html
 Success prints `built .../site`. Serve `site/` with any static file server, for
 example `python3 -m http.server -d site`. The script stops with an error if the
 page starts to load an external resource that it does not know.
+
+A file downloaded from the artifact can carry a document skeleton that the
+publishing tool put around the page. Import such a file with the command below.
+It removes the skeleton, writes `source.html` and builds.
+
+```
+python3 -I build.py --import <downloaded file>
+```
 
 On every push to `main`, the workflow in `.github/workflows/pages.yml` builds
 `site/` and publishes it on GitHub Pages. The link preview tags name the
