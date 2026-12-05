@@ -27,6 +27,9 @@ Corrections are welcome as issues in this repository.
   that serves the game, and it adds the tags for the link preview.
 - `vendor-dl/`: Three.js r128, its OrbitControls, the three font families
   (Bricolage Grotesque, JetBrains Mono, Literata) and their licences.
+- `server/fetch_status.py`: a script for the author's server. Every 15 minutes it
+  writes `status.json` from Nord Pool's public market messages, and the game
+  shows that status in its header where the file exists.
 - `share/`: the picture for link previews (`share-2026-12-05.jpg`), the picture
   for the author's site index (`auvere.webp`) and the scripts that rendered
   them from the live page.
