@@ -122,7 +122,9 @@ cite{font-style:normal}
 /* a photo in an info box: a small thumbnail that opens the full photo with its caption and credit */
 .pv{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;margin-top:10px;font:600 13.5px var(--font-display);color:var(--ink)}
 .pv img{display:block;width:96px;height:58px;object-fit:cover;border:1px solid var(--line);border-radius:3px}
-.pv span{border-bottom:1.5px solid var(--violet)}
+.pv .tx{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.pv .lb{border-bottom:1.5px solid var(--violet)}
+.pv .cr{font:400 12px/1.3 var(--font-display);color:var(--muted)}
 .pv:hover img,.pv:focus-visible img{border-color:var(--violet)}
 .pv:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .pv .pt{display:none}
@@ -763,6 +765,9 @@ mpart('harku','Harku alajaam ja Estlink 1','Estlink 1',24.05,59.74,.6,120,'Estli
 mpart('kiisa','Kiisa avariireservelektrijaam','Kiisa',24.6959,59.158,.6,90,'Eleringi avariireservelektrijaam, 250 MW. See ei ole põlevkivijaam: põhikütus on maagaas ja vajaduse korral töötab jaam diislikütusel. Jaam ei osale elektriturul, selle ülesanne on toetada süsteemi erakorralistes olukordades. Balti sagedusreservide turul arvestatakse alates 1. juulist 2026 kuni 225 MW selle võimsusest.',eeL);
 mpart('tootsi','tuul ja päike','tuul ja päike',24.82,58.5,.6,120,'Eesti suurim tuulepark asub endisel turbatootmisalal Sopi-Tootsis. 2025. aastal andis tuul Eestis 1,3 TWh ja päike 1,1 TWh elektrit. Tuule- ja päikesejaamu on üle Eesti palju: kaardil tähistab neid kõiki üks sümbol ja tulp selle kõrval näitab kogu tuule- ja päikesetoodangut valitud tunnil.',eeL);
 mpart('lv','Eesti–Läti ühendused','Läti liinid',25.43,57.95,.6,150,'Kolm 330 kV liini: Kilingi-Nõmme–Riia, Tartu–Valmiera ja Tsirguliina–Valmiera. Kolmas ühendus valmis 2020. aastal. Alates 1. jaanuarist 2026 on ülekandevõimsus Eestist Lätti kuni 922 MW ja Lätist Eestisse kuni 1272 MW. See on suurim võimalik väärtus: tegelik selgub jooksvate arvutustega. Läti ja Leedu kaudu on Eesti alates 9. veebruarist 2025 ühendatud Mandri-Euroopa sagedusalaga.',eeL);
+/* the county itself leads one level down: its whole area is a click target, and a label on it says so */
+mpart('ivmaa','Ida-Virumaa','Ida-Virumaa ›',27.3,59.08,.6,0,'',eeL);
+MAPD.c['Ida-Viru'].forEach(poly=>add('ivmaa',new THREE.ShapeGeometry(shapeOf(poly)),[0,LH+.05,0],{mat:pickMat,pick:1,rot:[-Math.PI/2,0,0]}));
 const eb=(id,w,h,d,lon,lat,dy=0)=>{box(id,w,h,d,...at(lon,lat,dy+h/2));};
 const uP=new THREE.PlaneGeometry(1,1);uP.rotateX(-Math.PI/2);const uL=uP.clone();uL.translate(.5,0,0);
 const uT=new THREE.BufferGeometry();uT.setAttribute('position',new THREE.BufferAttribute(new Float32Array([0,0,-.5,0,0,.5,1,0,0]),3));
@@ -953,6 +958,7 @@ function card(id){const p=P[id];$('#cardh').textContent=p.name[0].toUpperCase()+
   $('#cardgo').innerHTML=D?`<button class="btn pri" type="button" id="deep">${D[0]}</button>`:'';if(D)$('#deep').onclick=D[1];}
 $('#cardx').onclick=()=>$('#card').hidden=true;
 function clickPart(id){
+  if(id==='ivmaa'){go('reg');return;}   // on the Estonia map the county opens the Ida-Virumaa view
   if(P[id].egg){P[id].found=1;focus(id);card(id);return;}   // the cornerstone opens its card in every round and is never an answer, so a click on it costs no points
   if(P[id].grp===hxd){focus(id);card(id);return;}
   if(P[id].grp===rgL)return r7click(id);
@@ -1214,16 +1220,25 @@ const gl=$('#gl');
 /* ---------- photos in info boxes ----------
    Keyed by the id of a model part (its card) or by the title of a glossary entry (its pop-up). None of these
    photos shows Auvere itself: each caption says what and where it is, and the credit names author and licence. */
-const SA3=['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],BY4=['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'];
+const SA4=['CC BY-SA 4.0','https://creativecommons.org/licenses/by-sa/4.0/'],SA3=['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],BY4=['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'];
 const PH={
  esp:{src:'img/elektrifilter.jpg',t:'Elektrifilter seestpoolt',c:'Vardad on kõrgepinge all olevad elektroodid, mis annavad tolmule laengu. Laetud tolm jääb kinni ümbritsevatele kärgjatele kogumispindadele. See filter ei ole Auverest ja Auvere filtri ehitust pole avaldatud.',who:'LukaszKatlewa, 2012',page:'https://commons.wikimedia.org/wiki/File:Inside_of_the_electrostatic_precipitator.jpg',lic:SA3},
  turbine:{src:'img/turbiin.jpg',t:'Auruturbiini rootor',c:'Töötaja paigaldab Siemensi tehases Saksamaal auruturbiini rootorile labasid. See ei ole Auvere turbiin, aga näitab masina mõõtkava.',who:'Siemensi pressifoto',page:'https://commons.wikimedia.org/wiki/File:Dampfturbine_Laeufer01.jpg',lic:SA3},
  Estlink:{src:'img/merekaabel.jpg',t:'Alalisvoolu merekaabel',c:'Alalisvoolu merekaabli läbilõige: keskel juhtsoon, selle ümber isolatsioon ja välimine soomus. See kaabel on Uus-Meremaa saarte vahelisel ühendusel (350 kV, paigaldatud 1991), mitte Estlinkis.',who:'Marshelec, 2012',page:'https://commons.wikimedia.org/wiki/File:HVDC_Submarine_Cable_Cross_Section_-_from_New_Zealand_Inter-island_scheme.jpg',lic:SA3},
  Uttegaas:{src:'img/enefit280.jpg',t:'Enefit280 õlitehas',c:'Enefit280 on üks Auvere jaama naabruses asuvatest õlitehastest. Põlevkiviõli tootmisel tekib kõrvalsaadusena uttegaas ja Auvere jaam põletab naabruse õlitehaste uttegaasi kütusena. Foto on 2021. aastast.',who:'Lauri Veerde, 2021',page:'https://commons.wikimedia.org/wiki/File:Oil_shale_-_from_research_to_reality_03._Enefit280_plant,_view_of_the_plant.jpg',lic:BY4}
 };
+Object.assign(PH,{
+ eej:{src:'img/eesti-ej.jpg',t:'Eesti elektrijaam',c:'Eesti elektrijaam sügisel 2015, vaade teelt. Jaam asub Auvere jaama kõrval.',who:'Andres Meesak, 2015',page:'https://commons.wikimedia.org/wiki/File:Eesti_Elektrijaam.JPG',lic:SA4},
+ balti:{src:'img/balti-ej.jpg',t:'Balti elektrijaam',c:'Balti elektrijaam sügisel 2015, esiplaanil kanal.',who:'Andres Meesak, 2015',page:'https://commons.wikimedia.org/wiki/File:Balti_Soojuselektrijaam.JPG',lic:SA4},
+ hej:{src:'img/narva-hej.jpg',t:'Narva hüdroelektrijaam',c:'Narva hüdroelektrijaam novembris 2015. Jaam asub Narva jõe Venemaa-poolsel kaldal ja saab vee Narva veehoidlast.',who:'Ua1-136-500, 2015',page:'https://commons.wikimedia.org/wiki/File:Narva,_hydroelectric_station.JPG',lic:SA4},
+ vkg:{src:'img/vkg.jpg',t:'VKG Kohtla-Järvel',c:'VKG Energia elektrijaamad ja õlitehased Kohtla-Järvel, vaade ülalt, juuni 2014.',who:'Kaupo Kikkas, 2014',page:'https://commons.wikimedia.org/wiki/File:VKG_Energia_panoraam.jpg',lic:SA4},
+ sadam:{src:'img/sillamae-sadam.jpg',t:'Sillamäe sadam',c:'Sillamäe sadam ülalt, mai 2018.',who:'Rey2, 2018',page:'https://commons.wikimedia.org/wiki/File:Silport_0011.jpg',lic:SA4},
+ karjaar:{src:'img/narva-karjaar.jpg',t:'Narva karjäär',c:'Ekskavaator laadib Narva karjääris põlevkivi karjäärikallurile, oktoober 2025. Alates 2026. aasta aprillist kaevandatakse põlevkivi ainult Estonia kaevanduses.',who:'Siim Roov, 2025',page:'https://commons.wikimedia.org/wiki/File:Narva_mine_oil_shale_loading.jpg',lic:SA4}
+});
+PH.oli=PH.Uttegaas;   // the oil plants' card shows the same plant as the glossary entry
 PH.harku=PH.epussi=PH.Estlink;   // the Estlink labels on the round 8 map open cards of their own
 function phBtn(k){const ph=PH[k];if(!ph)return null;const b=document.createElement('button');b.type='button';b.className='pv';b.setAttribute('aria-label','Ava foto: '+ph.t);
-  const im=document.createElement('img');im.src=ph.src;im.alt='';im.loading='lazy';const sp=document.createElement('span'),pl=document.createElement('span'),pt=document.createElement('span');pl.className='pl';pl.textContent='Foto ›';pt.className='pt';pt.textContent=ph.t+' ›';sp.append(pl,pt);b.append(im,sp);
+  const im=document.createElement('img');im.src=ph.src;im.alt='';im.loading='lazy';const tx=document.createElement('span'),lb=document.createElement('span'),pl=document.createElement('span'),pt=document.createElement('span'),cr=document.createElement('span');tx.className='tx';lb.className='lb';pl.className='pl';pl.textContent='Foto ›';pt.className='pt';pt.textContent=ph.t+' ›';cr.className='cr';cr.textContent='Foto: '+ph.who+', '+ph.lic[0];lb.append(pl,pt);tx.append(lb,cr);b.append(im,tx);
   b.onclick=e=>{e.stopPropagation();openPh(k);};return b;}
 function openPh(k){const ph=PH[k],M=$('#photo');$('#phh').textContent=ph.t;$('#phimg').src=ph.src;$('#phimg').alt=ph.t;$('#phcap').textContent=ph.c;
   $('#phcr').innerHTML='Foto: <a href="'+ph.page+'" target="_blank" rel="noopener">'+ph.who+', Wikimedia Commons</a>, <a href="'+ph.lic[1]+'" target="_blank" rel="noopener">'+ph.lic[0]+'</a>';
