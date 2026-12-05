@@ -1,0 +1,57 @@
+# Auvere läheb katki
+
+An educational browser game, in Estonian, about the failures of the Auvere oil
+shale power plant in Ida-Virumaa. The plant has one circulating fluidised bed
+boiler and one turbine, and it produced no electricity on 197 of the first 338
+days of 2026. The game uses a simplified 3D model of the plant to explain where
+the failures happen, why a small defect stops the plant for weeks, and where
+Estonia's electricity comes from while Auvere stands still.
+
+- Play: https://klauseduard.duckdns.org/auvere/
+- Mirror on GitHub Pages: https://klauseduard.github.io/auvere/
+
+The game was made by AI (Claude, Anthropic) on my request, from public sources,
+with facts as of 4 December 2026. I am not an energy engineer, and no
+specialist has reviewed the content, so there may be errors in the model and in
+the texts. Every view of the game names its sources in a box marked
+„Tõendatud” and lists what is simplified or invented in a second box.
+Corrections are welcome as issues in this repository.
+
+## Contents
+
+- `source.html`: the game as one HTML page. It is edited as an artifact on
+  claude.ai and exported here; do not edit it by hand.
+- `build.py`: builds `site/` from `source.html`. It replaces the page's
+  references to Google Fonts and to two CDNs with the local copies in
+  `vendor-dl/`, so that a visitor's browser contacts no host other than the one
+  that serves the game, and it adds the tags for the link preview.
+- `vendor-dl/`: Three.js r128, its OrbitControls, the three font families
+  (Bricolage Grotesque, JetBrains Mono, Literata) and their licences.
+- `share/`: the picture for link previews (`share-2026-12-05.jpg`), the picture
+  for the author's site index (`auvere.webp`) and the scripts that rendered
+  them from the live page.
+
+## Building
+
+```
+python3 -I build.py source.html
+```
+
+Success prints `built .../site`. Serve `site/` with any static file server, for
+example `python3 -m http.server -d site`. The script stops with an error if the
+page starts to load an external resource that it does not know.
+
+On every push to `main`, the workflow in `.github/workflows/pages.yml` builds
+`site/` and publishes it on GitHub Pages. The link preview tags name the
+primary address on the author's server, so link previews and search engines
+point there even for the mirror.
+
+## Licences of third-party files
+
+- Three.js and OrbitControls: MIT licence, `vendor-dl/licenses/three.js-LICENSE.txt`.
+- Bricolage Grotesque, JetBrains Mono and Literata: SIL Open Font License 1.1,
+  `vendor-dl/licenses/*-OFL.txt`.
+
+Map data in the game: Maa- ja Ruumiamet, Natural Earth, and © OpenStreetMap
+contributors (ODbL). Electricity data: ENTSO-E through energy-charts.info
+(Fraunhofer ISE, CC BY 4.0).

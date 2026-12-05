@@ -1,0 +1,8 @@
+# Build output: the Pages workflow and the server deployment build it from source.html
+site/
+# Screenshots from test runs
+.playwright-mcp/
+# Full-size renders and check images; the published images are the .jpg and .webp files
+share/*.png
+# The procedure for the author's own server stays local
+DEPLOYMENT-server.md
