@@ -17,6 +17,23 @@ the texts. Every view of the game names its sources in a box marked
 „Tõendatud” and lists what is simplified or invented in a second box.
 Corrections are welcome as issues in this repository.
 
+## Dated content and planned updates
+
+The game describes the plant as of 4 December 2026. Only the status line in
+the header is live: on the author's server it shows what the current market
+message declares. Everything else is a snapshot, and two known events will
+make parts of it outdated:
+
+- **The superheater repair.** The leak of 30 November 2026 is described as
+  ongoing, with the repair announced until 14 December 2026. When the plant is
+  back, update the header („seis 4.12.2026”), the sixth fault of round 2
+  („4. detsembril veel pooleli”), the three sentences that say „vähemalt
+  14. detsembrini”, the statistics („Kokku 197 päeva 338-st” and the 2026
+  calendar), and the December entry of round 3, whose duration is still
+  unknown („vastust ei tea veel keegi”).
+- **The 2026 annual report.** Eesti Energia publishes its availability figure
+  for 2026 in spring 2027; add it to the yearly availability chart.
+
 ## Contents
 
 - `source.html`: the game as one HTML page. It was first written as an artifact
