@@ -385,6 +385,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <button class="x" type="button" id="stx" aria-label="Sulge">×</button>
 <h2 id="sth">Kui palju Auvere tegelikult töötab</h2>
 <p>Jaam projekteeriti nii, et see oleks töövalmis 92% ajast. Allpool on jaama käitaja Enefit Poweri enda arvestatud töökindlus aastate kaupa, 2026. aasta seisakud päevade kaupa ja toodang.</p>
+<p class="fine" id="livenote" hidden></p>
 <h3>Töökindlus aastate kaupa</h3>
 <div class="yr" id="styr"></div>
 <p class="fine" style="margin-top:8px">Punane katkendjoon on projekteeritud 92%. 2018. aasta näitaja hõlmab augustit kuni detsembrit. Seisak odavate hindade tõttu loetakse töövalmis ajaks: 2020. aasta näitaja sisaldab 87 sellist päeva. Allikad: Riigikontroll (2018–2023), Eesti Energia aastaaruanne (2024), Enefit Power ERR-is (2025).</p>
@@ -457,6 +458,8 @@ fetch('status.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(s=>{
   else{el.appendChild(document.createTextNode(what+' · '));const a=document.createElement('a');a.href=s.messageUrl||s.sourceUrl;a.target='_blank';a.rel='noopener';a.textContent='turuteade';el.appendChild(a);el.appendChild(document.createTextNode(' kuni '+day(s.until)));}
   el.title='Nord Pooli turuteadete järgi, uuendatud kell '+hm+'. Turuteade näitab, mis võimsuse käitaja saadaval olevaks kuulutab, mitte seda, kas jaam toodab.';
   el.hidden=false;
+  /* the same status with its caveat as plain text in the statistics view: a phone has no hover, so the title above is invisible there */
+  const n=$('#livenote');n.textContent='Praegu (uuendatud kell '+hm+'): '+(what?what+', turuteade kuni '+day(s.until):'kehtivat turuteadet ei ole')+'. Allikas on Nord Pooli turuteated. Turuteade näitab, mis võimsuse käitaja saadaval olevaks kuulutab, mitte seda, kas jaam toodab.';n.hidden=false;
 }).catch(()=>{});
 
 function start(){
