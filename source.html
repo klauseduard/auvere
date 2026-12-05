@@ -75,7 +75,7 @@ cite{font-style:normal}
 .term:hover,.term:focus-visible{color:var(--violet)}
 .stat{all:unset;cursor:pointer;border-bottom:1.5px solid var(--violet);font-weight:700}
 .stat:hover,.stat:focus-visible{color:var(--violet)}
-.gl{position:fixed;z-index:30;max-width:320px;background:var(--plate);border:1px solid var(--ink);border-radius:6px;padding:12px 14px;font:400 14.5px/1.5 var(--font-display);box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.gl{position:fixed;z-index:45;max-width:320px;background:var(--plate);border:1px solid var(--ink);border-radius:6px;padding:12px 14px;font:400 14.5px/1.5 var(--font-display);box-shadow:0 8px 22px rgba(0,0,0,.18)}
 .gl b{display:block;font:800 15px var(--font-display);margin-bottom:3px}
 .modal{position:fixed;inset:0;z-index:40;background:color-mix(in srgb,var(--ink) 35%,transparent);display:grid;place-items:center;padding:16px}
 .modal .box{background:var(--plate);border:1px solid var(--ink);border-radius:8px;max-width:760px;width:100%;max-height:calc(100% - 32px);overflow:auto;padding:22px 24px;position:relative}
@@ -112,13 +112,31 @@ cite{font-style:normal}
 <div class="crumb" id="crumb"></div>
 <div class="est" id="est" hidden></div>
 <div class="vctl"><button class="btn sm" id="home" type="button">Üldvaade</button><button class="btn sm" id="names" type="button" aria-pressed="true">Nimed</button><button class="btn sm" id="tilt" type="button" aria-pressed="false" hidden>Kaldvaade</button><span class="hint" id="vhint">lohista: pööra · keri: suumi</span><span class="scale" id="scale" title="Mõõtkava kaardi keskel" hidden><i></i><b></b></span></div>
-<div class="card" id="card" hidden><button class="x" id="cardx" type="button" aria-label="Sulge">×</button><h3 id="cardh"></h3><p id="cardp"></p><div class="ctl" id="cardgo" style="margin:10px 0 0"></div></div>
+<div class="card" id="card" hidden><button class="x" id="cardx" type="button" aria-label="Sulge">×</button><h3 id="cardh"></h3><p id="cardp"></p><div id="cardph"></div><div class="ctl" id="cardgo" style="margin:10px 0 0"></div></div>
 </div>
 
 <style>
 .panel h2{font:800 28px/1.08 var(--font-display);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
 .panel p{margin:0 0 .9em}
 .photo{margin:0 0 1em}
+/* a photo in an info box: a small thumbnail that opens the full photo with its caption and credit */
+.pv{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;margin-top:10px;font:600 13.5px var(--font-display);color:var(--ink)}
+.pv img{display:block;width:96px;height:58px;object-fit:cover;border:1px solid var(--line);border-radius:3px}
+.pv span{border-bottom:1.5px solid var(--violet)}
+.pv:hover img,.pv:focus-visible img{border-color:var(--violet)}
+.pv:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.pv .pt{display:none}
+/* on a large screen the info box shows the photo across its width; on a phone, or a screen too short for a tall card, a thumbnail */
+@media (min-width:861px) and (min-height:700px){
+  .pv{display:block;width:100%}
+  .pv img{width:100%;height:auto;max-height:190px;object-fit:cover;margin-bottom:6px}
+  .pv .pl{display:none}
+  .pv .pt{display:inline}
+}
+#photo{z-index:50}
+.phb{max-width:820px}
+.phb img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:4px;background:var(--paper);margin:4px 0 10px}
+.phb a{color:inherit;text-underline-offset:2px}
 .photo img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--line)}
 .photo figcaption{font:400 13.5px/1.45 var(--font-display);color:var(--muted);margin-top:6px}
 .photo figcaption span{display:block;font-size:12.5px}
@@ -385,6 +403,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </div>
 
 <div class="gl" id="gl" role="dialog" aria-live="polite" hidden></div>
+<div class="modal" id="photo" hidden><div class="box phb" role="dialog" aria-modal="true" aria-labelledby="phh"><button class="x" type="button" id="phx" aria-label="Sulge">×</button><h2 id="phh"></h2><img id="phimg" alt=""><p id="phcap"></p><p class="fine" id="phcr"></p></div></div>
 <div class="modal" id="note"><div class="box" style="max-width:520px" role="dialog" aria-modal="true" aria-labelledby="noteh">
 <h2 id="noteh">Enne kui alustad</h2>
 <p>Mängu ja mudeli koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal. Mäng esitab tehnilisi väiteid enesekindlas toonis, aga tellija ei ole energeetik ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii mudelis kui ka tekstides.</p>
@@ -929,7 +948,7 @@ let down=null;
 R.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 R.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const id=hit(e);if(id)clickPart(id);}down=null;});
 R.domElement.addEventListener('pointermove',e=>{if(e.buttons)return;const id=hit(e);if(id!==hov){const o=hov;hov=id;if(o)tint(P[o]);if(id)tint(P[id]);R.domElement.classList.toggle('pt',!!id);}});
-function card(id){const p=P[id];$('#cardh').textContent=p.name[0].toUpperCase()+p.name.slice(1);$('#cardp').textContent=p.info;glossify($('#cardp'),p.name);$('#card').hidden=false;$('#card').classList.toggle('low',mode==='ee');
+function card(id){const p=P[id];$('#cardh').textContent=p.name[0].toUpperCase()+p.name.slice(1);$('#cardp').textContent=p.info;glossify($('#cardp'),p.name);{const c=$('#cardph');c.innerHTML='';const pb=phBtn(id);if(pb)c.append(pb);}$('#card').hidden=false;$('#card').classList.toggle('low',mode==='ee');
   const D={lining:['Ava sisevaade ›',()=>go('hx')],bundle:['Ava sisevaade ›',()=>go('hx')],fuel:['Vaata, kust kütus tuleb ›',()=>go('reg')],auvjaam:['Ava jaama mudel ›',()=>go(back)],kaev:['Lasku kaevandusse ›',()=>go('mine')],enarva:['Ava Ida-Virumaa ›',()=>go('reg')],eauv:['Ava jaama mudel ›',()=>go(back)],pussi:['Vaata Eesti võrku ›',()=>go('ee')]}[id];
   $('#cardgo').innerHTML=D?`<button class="btn pri" type="button" id="deep">${D[0]}</button>`:'';if(D)$('#deep').onclick=D[1];}
 $('#cardx').onclick=()=>$('#card').hidden=true;
@@ -1185,12 +1204,33 @@ function glossify(root,own){const used=new Set();if(typeof own==='string'){const
   const walk=n=>{if(n.nodeType===3){let txt=n.nodeValue;for(let i=0;i<GL.length;i++){if(used.has(i))continue;const m=GLR[i].exec(txt);if(!m)continue;used.add(i);
         const b=document.createElement('button');b.type='button';b.className='term';b.dataset.g=i;b.textContent=m[0];
         const after=n.splitText(m.index);after.nodeValue=after.nodeValue.slice(m[0].length);n.parentNode.insertBefore(b,after);walk(after);return;}return;}
-    if(n.nodeType===1&&!/^(BUTTON|H2|H3|SMALL|A|CITE)$/.test(n.tagName)&&!n.classList.contains('eyebrow'))[...n.childNodes].forEach(walk);};
+    if(n.nodeType===1&&!(n instanceof SVGElement)&&!/^(BUTTON|H2|H3|SMALL|A|CITE)$/.test(n.tagName)&&!n.classList.contains('eyebrow'))[...n.childNodes].forEach(walk);};
   walk(root);}
 document.querySelectorAll('#panel>section').forEach(glossify);
 glossify($('#cardp'));
+/* the statistics views get glossary links too; a pop-up opened there closes when the view scrolls */
+document.querySelectorAll('#stats .box,#stats2 .box').forEach(b=>{glossify(b);b.addEventListener('scroll',()=>{$('#gl').hidden=true;});});
 const gl=$('#gl');
-function showGl(b){const [, t, d]=GL[+b.dataset.g];gl.innerHTML='';const h=document.createElement('b');h.textContent=t;gl.append(h,document.createTextNode(d));gl.hidden=false;
+/* ---------- photos in info boxes ----------
+   Keyed by the id of a model part (its card) or by the title of a glossary entry (its pop-up). None of these
+   photos shows Auvere itself: each caption says what and where it is, and the credit names author and licence. */
+const SA3=['CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'],BY4=['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'];
+const PH={
+ esp:{src:'img/elektrifilter.jpg',t:'Elektrifilter seestpoolt',c:'Vardad on kõrgepinge all olevad elektroodid, mis annavad tolmule laengu. Laetud tolm jääb kinni ümbritsevatele kärgjatele kogumispindadele. See filter ei ole Auverest ja Auvere filtri ehitust pole avaldatud.',who:'LukaszKatlewa, 2012',page:'https://commons.wikimedia.org/wiki/File:Inside_of_the_electrostatic_precipitator.jpg',lic:SA3},
+ turbine:{src:'img/turbiin.jpg',t:'Auruturbiini rootor',c:'Töötaja paigaldab Siemensi tehases Saksamaal auruturbiini rootorile labasid. See ei ole Auvere turbiin, aga näitab masina mõõtkava.',who:'Siemensi pressifoto',page:'https://commons.wikimedia.org/wiki/File:Dampfturbine_Laeufer01.jpg',lic:SA3},
+ Estlink:{src:'img/merekaabel.jpg',t:'Alalisvoolu merekaabel',c:'Alalisvoolu merekaabli läbilõige: keskel juhtsoon, selle ümber isolatsioon ja välimine soomus. See kaabel on Uus-Meremaa saarte vahelisel ühendusel (350 kV, paigaldatud 1991), mitte Estlinkis.',who:'Marshelec, 2012',page:'https://commons.wikimedia.org/wiki/File:HVDC_Submarine_Cable_Cross_Section_-_from_New_Zealand_Inter-island_scheme.jpg',lic:SA3},
+ Uttegaas:{src:'img/enefit280.jpg',t:'Enefit280 õlitehas',c:'Enefit280 on üks Auvere jaama naabruses asuvatest õlitehastest. Põlevkiviõli tootmisel tekib kõrvalsaadusena uttegaas ja Auvere jaam põletab naabruse õlitehaste uttegaasi kütusena. Foto on 2021. aastast.',who:'Lauri Veerde, 2021',page:'https://commons.wikimedia.org/wiki/File:Oil_shale_-_from_research_to_reality_03._Enefit280_plant,_view_of_the_plant.jpg',lic:BY4}
+};
+PH.harku=PH.epussi=PH.Estlink;   // the Estlink labels on the round 8 map open cards of their own
+function phBtn(k){const ph=PH[k];if(!ph)return null;const b=document.createElement('button');b.type='button';b.className='pv';b.setAttribute('aria-label','Ava foto: '+ph.t);
+  const im=document.createElement('img');im.src=ph.src;im.alt='';im.loading='lazy';const sp=document.createElement('span'),pl=document.createElement('span'),pt=document.createElement('span');pl.className='pl';pl.textContent='Foto ›';pt.className='pt';pt.textContent=ph.t+' ›';sp.append(pl,pt);b.append(im,sp);
+  b.onclick=e=>{e.stopPropagation();openPh(k);};return b;}
+function openPh(k){const ph=PH[k],M=$('#photo');$('#phh').textContent=ph.t;$('#phimg').src=ph.src;$('#phimg').alt=ph.t;$('#phcap').textContent=ph.c;
+  $('#phcr').innerHTML='Foto: <a href="'+ph.page+'" target="_blank" rel="noopener">'+ph.who+', Wikimedia Commons</a>, <a href="'+ph.lic[1]+'" target="_blank" rel="noopener">'+ph.lic[0]+'</a>';
+  M.hidden=false;$('#phx').focus();}
+{const M=$('#photo'),shut=()=>{M.hidden=true;};$('#phx').onclick=shut;M.addEventListener('click',e=>{if(e.target===M)shut();});document.addEventListener('keydown',e=>{if(e.key==='Escape')shut();});}
+
+function showGl(b){const [, t, d]=GL[+b.dataset.g];gl.innerHTML='';const h=document.createElement('b');h.textContent=t;gl.append(h,document.createTextNode(d));{const pb=phBtn(t);if(pb)gl.append(pb);}gl.hidden=false;
   const r=b.getBoundingClientRect(),gw=gl.offsetWidth,gh=gl.offsetHeight;let L=Math.min(Math.max(8,r.left),innerWidth-gw-8),T=r.bottom+6;if(T+gh>innerHeight-8)T=r.top-gh-6;gl.style.left=L+'px';gl.style.top=Math.max(8,T)+'px';}
 document.addEventListener('click',e=>{const b=e.target.closest('.term');if(b){e.stopPropagation();if(!gl.hidden&&gl.dataset.cur===b.dataset.g){gl.hidden=true;return;}gl.dataset.cur=b.dataset.g;showGl(b);return;}
   if(!e.target.closest('#gl'))gl.hidden=true;const st=e.target.closest('[data-stat]');if(st)openStats();},true);
