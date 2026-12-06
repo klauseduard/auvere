@@ -15,12 +15,13 @@
    LAYOUT laptop: model left, task panel right, round tabs on top; phone: model above, panel below.
    MAPS rounds 7 and 8 are north-up maps that only pan and zoom (one button tilts them). On the Estonia map one rule
    holds for stations and links alike: the frame is capacity, the fill is what the chosen hour produces or carries. */
-:root{color-scheme:light dark;
---paper:light-dark(#eceee8,#0e141a);--plate:light-dark(#f6f7f2,#151d25);--ink:light-dark(#17212b,#e3e7e4);
---muted:light-dark(#5b6770,#8d99a2);--line:light-dark(#c6ccc3,#2b3640);--grid-line:light-dark(rgba(23,33,43,.055),rgba(227,231,228,.045));
---teal:light-dark(#1a7076,#58c2c9);--amber:light-dark(#8f5406,#ebae45);--violet:light-dark(#5f43bd,#ac94ff);--alert:light-dark(#bf342a,#ff7366);
+:root{color-scheme:light;
+--paper:#eceee8;--plate:#f6f7f2;--ink:#17212b;--muted:#5b6770;--line:#c6ccc3;--grid-line:rgba(23,33,43,.055);--teal:#1a7076;--amber:#8f5406;--violet:#5f43bd;--alert:#bf342a;
 --font-display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--font-body:"Literata",Georgia,"Times New Roman",serif;--font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* dark values twice: for the system setting, and for an explicit choice; light-dark() would be shorter but needs Safari 17.5 */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0e141a;--plate:#151d25;--ink:#e3e7e4;--muted:#8d99a2;--line:#2b3640;--grid-line:rgba(227,231,228,.045);--teal:#58c2c9;--amber:#ebae45;--violet:#ac94ff;--alert:#ff7366}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0e141a;--plate:#151d25;--ink:#e3e7e4;--muted:#8d99a2;--line:#2b3640;--grid-line:rgba(227,231,228,.045);--teal:#58c2c9;--amber:#ebae45;--violet:#ac94ff;--alert:#ff7366}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.55;overflow-x:clip}
@@ -1237,12 +1238,12 @@ const GL=[
 ];
 /* a stem matches the word that starts with it; alternatives are split by |, and one ending in $ must be the whole word */
 const GLE=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const GLR=GL.map(([st])=>new RegExp('(?<![\\p{L}])(?:'+st.split('|').map(x=>x.endsWith('$')?GLE(x.slice(0,-1))+'(?![\\p{L}])':GLE(x)+'[\\p{L}]*').join('|')+')','iu'));
+const GLR=GL.map(([st])=>new RegExp('(^|[^\\p{L}])((?:'+st.split('|').map(x=>x.endsWith('$')?GLE(x.slice(0,-1))+'(?![\\p{L}])':GLE(x)+'[\\p{L}]*').join('|')+'))','iu'));   // group 1: start or a non-letter before the word (no lookbehind: Safari 16.4); group 2: the word
 /* own: the name of the card being filled; a glossary entry about that very thing is not linked from its own card */
 function glossify(root,own){const used=new Set();if(typeof own==='string'){const o=own.toLowerCase();GL.forEach(([st],i)=>{if(st.toLowerCase().split('|').some(x=>o.includes(x.replace('$',''))))used.add(i);});}
   const walk=n=>{if(n.nodeType===3){let txt=n.nodeValue;for(let i=0;i<GL.length;i++){if(used.has(i))continue;const m=GLR[i].exec(txt);if(!m)continue;used.add(i);
-        const b=document.createElement('button');b.type='button';b.className='term';b.dataset.g=i;b.textContent=m[0];
-        const after=n.splitText(m.index);after.nodeValue=after.nodeValue.slice(m[0].length);n.parentNode.insertBefore(b,after);walk(after);return;}return;}
+        const b=document.createElement('button');b.type='button';b.className='term';b.dataset.g=i;b.textContent=m[2];
+        const after=n.splitText(m.index+m[1].length);after.nodeValue=after.nodeValue.slice(m[2].length);n.parentNode.insertBefore(b,after);walk(after);return;}return;}
     if(n.nodeType===1&&!(n instanceof SVGElement)&&!/^(BUTTON|H2|H3|SMALL|A|CITE)$/.test(n.tagName)&&!n.classList.contains('eyebrow'))[...n.childNodes].forEach(walk);};
   walk(root);}
 document.querySelectorAll('#panel>section').forEach(glossify);
