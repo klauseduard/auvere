@@ -430,6 +430,25 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <p>Mängu ja mudeli koostas tehisintellekt (Claude, Anthropic) avalike allikate põhjal. Mäng esitab tehnilisi väiteid enesekindlas toonis, aga tellija ei ole energeetik ja sisu ei ole erialaselt üle vaadatud. Vigu võib olla nii mudelis kui ka tekstides.</p>
 <div class="ctl"><button class="btn pri" type="button" id="noteok">Sain aru</button></div>
 </div></div>
+<script>
+/* Runs before the 3D library and the game, in syntax that every browser understands. The disclaimer can
+   always be closed, even if the game fails to start; and if it fails, the reader sees the error where the
+   model would be, and a request for err?m=... puts the message into the server's access log. */
+(function () {
+  var N = document.getElementById('note'), B = document.getElementById('noteok'), sent = 0;
+  function shut() { N.hidden = true; }
+  B.addEventListener('click', shut);
+  N.addEventListener('click', function (e) { if (e.target === N) shut(); });
+  function report(msg) {
+    if (sent++ > 2) return;
+    try { new Image().src = 'err?m=' + encodeURIComponent(String(msg).slice(0, 300)); } catch (x) {}
+    var L = document.getElementById('load');
+    if (L) L.textContent = 'Mäng ei käivitunud selles brauseris. Tehniline teade: ' + msg;
+  }
+  window.addEventListener('error', function (e) { report((e.message || 'error') + ' (rida ' + (e.lineno || '?') + ':' + (e.colno || '?') + ')'); });
+  window.addEventListener('unhandledrejection', function (e) { report('promise: ' + (e.reason && e.reason.message || e.reason)); });
+})();
+</script>
 <div class="modal" id="stats" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sth">
 <button class="x" type="button" id="stx" aria-label="Sulge">×</button>
 <h2 id="sth">Kui palju Auvere tegelikult töötab</h2>
