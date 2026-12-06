@@ -520,7 +520,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-{
+/* The game runs inside a function, not a bare block: Safari 15 lost the block's constants (such as $) inside
+   start(), a function declared in that block, and stopped with "Can't find variable: $". */
+(function(){
 const $=s=>document.querySelector(s);
 const stage=$('#stage');
 if(typeof THREE==='undefined'||!THREE.OrbitControls){$('#load').textContent='Mudeli teeki ei õnnestunud laadida. Värskenda lehte.';}
@@ -1596,7 +1598,7 @@ function frame(now){
 }
 requestAnimationFrame(frame);
 }
-}
+})();
 </script>
 </body>
 </html>
