@@ -168,8 +168,9 @@ cite{font-style:normal}
 .btn .k{display:inline-block;width:20px;border-top:3px solid currentColor}
 .btn .k.g{border-top-style:dashed}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.task{font:600 16.5px/1.45 var(--font-display);margin:14px 0 10px}
-.task small{display:block;font:400 12.5px var(--font-mono);color:var(--muted);margin-bottom:3px}
+.task{font:600 16.5px/1.45 var(--font-display);margin:16px 0 10px;padding:10px 14px 11px;border-left:4px solid var(--violet);border-radius:0 8px 8px 0;background:linear-gradient(rgba(var(--violet-rgb),.11),rgba(var(--violet-rgb),.11)),var(--plate)}
+.task:empty{display:none}
+.task small{display:block;font:500 12.5px var(--font-mono);color:var(--violet);margin-bottom:4px}
 .note{font:400 15.5px/1.5 var(--font-display);border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:12px 0;min-height:3em}
 .note b{font-weight:800}
 .note .v{color:var(--violet);font-weight:800}
