@@ -283,7 +283,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <section data-m="uuri">
 <p class="eyebrow">Tutvu mudeliga</p>
 <h2>Auvere elektrijaam: üks katel, üks turbiin</h2>
-<p>Auvere on Eesti uusim põlevkivielektrijaam: üks keevkihtkatel ja üks turbiin, mis annavad võrku umbes 270 MW. Jaam projekteeriti nii, et see oleks töövalmis 92% ajast. Ühelgi <button class="stat" type="button" data-stat>täisaastal pole jaam seda taset saavutanud</button>. 2026. aasta 338 päevast, mis 4. detsembriks olid möödunud, ei tootnud jaam elektrit <button class="stat" type="button" data-stat>197 päeval</button>.</p>
+<p>Auvere on Eesti uusim põlevkivielektrijaam: üks keevkihtkatel ja üks turbiin, mis annavad võrku umbes 270 MW. Jaam projekteeriti nii, et see oleks töövalmis 92% ajast. Ühelgi <button class="stat" type="button" data-stat>täisaastal pole jaam seda taset saavutanud</button>. 2026. aasta 338 päevast, mis 4. detsembriks olid möödunud, ei tootnud jaam elektrit <button class="stat" type="button" data-stat>197 päeval</button>, neist umbes 86 päeval rikke tõttu.</p>
 <p>Katel on siin kogu seade, mis teeb kütuse soojusega veest auru: kolle, kus kütus põleb, tsüklonid, välised soojusvahetid ja konvektiivosa. Jaama käitaja ehk ettevõte, kes selle tööd korraldab, on Eesti Energia tütarettevõte Enefit Power.</p>
 <figure class="photo"><img src="img/auvere-2013.jpg" width="960" height="539" loading="lazy" decoding="async" alt="Auvere elektrijaama ehitusplats ülalt: kõrge roheline teraskarkass, mille sees on näha katla osi, ümberringi kraanad ja ehitusmaterjal"><figcaption>Auvere jaama ehitus detsembris 2013, vaade ülalt. Mudel näitab katla osi ilma hoone ja karkassita. <span>Foto: <a href="https://commons.wikimedia.org/wiki/File:Auvere_Power_Plant,_2013..jpg" target="_blank" rel="noopener">Airsill, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></figcaption></figure>
 <p>Mudelis liigub kolm voogu:</p>
@@ -453,11 +453,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div class="modal" id="stats" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="sth">
 <button class="x" type="button" id="stx" aria-label="Sulge">×</button>
 <h2 id="sth">Kui palju Auvere tegelikult töötab</h2>
-<p>Jaam projekteeriti nii, et see oleks töövalmis 92% ajast. Allpool on jaama käitaja Enefit Poweri enda arvestatud töökindlus aastate kaupa, 2026. aasta seisakud päevade kaupa ja toodang.</p>
+<p>Jaam projekteeriti nii, et see oleks töövalmis 92% ajast. Allpool on jaama käitaja Enefit Poweri arvestatud töökindlus aastate kaupa, 2026. aasta seisakud päevade kaupa ja toodang.</p>
 <p class="fine" id="livenote" hidden></p>
 <h3>Töökindlus aastate kaupa</h3>
 <div class="yr" id="styr"></div>
-<p class="fine" style="margin-top:8px">Punane katkendjoon on projekteeritud 92%. 2018. aasta näitaja hõlmab augustit kuni detsembrit. Seisak odavate hindade tõttu loetakse töövalmis ajaks: 2020. aasta näitaja sisaldab 87 sellist päeva. Allikad: Riigikontroll (2018–2023), Eesti Energia aastaaruanne (2024), Enefit Power ERR-is (2025).</p>
+<p class="fine" style="margin-top:8px">Punane katkendjoon on projekteeritud 92%. 2018. aasta näitaja hõlmab augustit kuni detsembrit. Töökindluse arvutamisel jäetakse plaaniline remont välja ja seisak odavate hindade tõttu loetakse töövalmis ajaks: 2020. aasta näitaja sisaldab 87 sellist päeva. Allikad: Riigikontroll (2018–2023), Eesti Energia aastaaruanne (2024), Enefit Power ERR-is (2025).</p>
+<h3>Kolm arvu 2025. aasta kohta</h3>
+<p class="fine">Kõik kolm on õiged, aga mõõdavad eri asju.</p>
+<div class="cap"><span>Töökindlus<small>Enefit Poweri arvestus</small></span><span class="t"><i style="left:0;width:86.6%"></i></span><span class="n">86,6%</span><span>Töövalmis turuteadete järgi<small>osa aasta tundidest</small></span><span class="t"><i style="left:0;width:61.7%"></i></span><span class="n">61,7%</span><span>Toodang<small>osa arvutuslikust ülempiirist</small></span><span class="t"><i style="left:0;width:41.6%"></i></span><span class="n">41,6%</span></div>
+<p class="fine">Töökindluse arvutamisel jäetakse plaaniline remont arvestusest välja ja reservis seismine loetakse töövalmis ajaks (Riigikontroll). Turuteadete järgi oli jaam kättesaamatu 3358 tundi ehk 38% aastast, plaaniline remont kaasa arvatud. Toodang näitab, kui palju elektrit jaam tegelikult andis: 985 GWh ehk 42% sellest, mida 270 MW jaam aastaga toota saaks. Vahe tuleb tundidest, mil jaam oli töövalmis, aga ei töötanud või töötas osavõimsusel. Allikad: Riigikontroll, Enefit Power ERR-is, Nord Pooli turuteated.</p>
 <h3>2026: toodang ja turuteated</h3>
 <p class="calh">Päevad, mil jaam elektrit ei tootnud</p>
 <div class="cal" id="stcal"></div>
@@ -761,7 +765,7 @@ mpart('karjaar','Narva karjäär','Narva karjäär',...G0.kar,.8,30,'Avatud 1970
 mpart('ladu','põlevkiviladu','ladu',27.8605,59.2615,.4,10,'Auveres asub põlevkiviladu, kuhu mahub üle 4,5 miljoni tonni põlevkivi (2020. aasta andmed). Siit läheb põlevkivi nii õlitehastesse kui ka elektrijaamadesse. Asukoht kaardil on ligikaudne.',rgL);
 mpart('oli','õlitehased','õlitehased',27.9285,59.2832,.6,10,'Enefit 140, Enefit 280 ja Enefit 280-2 toodavad põlevkivist õli. Kõrvalsaadusena tekib uttegaas, mida Auvere jaam põletab. 2021. aastal lisati Auvere katlale uttegaasi põletamiseks 12 suurt gaasipõletit. Asukoht kaardil on ligikaudne.',rgL);
 mpart('bio','puiduhake','puit',27.878,59.2638,.35,10,'Puiduhake ja muud puidujäätmed. 2021. aasta lõpus oli puidu osa Auvere kütusest Enefiti sõnul 40–45%. 2023. aastal teatas uus valitsus, et keelab Auveres metsast otse tuleva puidu põletamise. 2026. aastal hankis Enefit biokütuse vedu Sillamäe sadamast Auvere piirkonna ladudesse. Asukoht kaardil on ligikaudne.',rgL);
-mpart('auvjaam','Auvere elektrijaam','Auvere jaam ›',27.8895,59.2722,.95,11,'Eesti uusim põlevkivielektrijaam, võimsus 270 MW. Põlevkivi kõrval põletab see uttegaasi ja puitu. 2025. aastal tootis jaam 985 GWh, umbes 19% Eestis toodetud elektrist. Korstnast läheb välja suitsugaas koos CO₂-ga. Enefit Power kulutas 2022. aastal heitmekvootide ostmiseks üle poole miljardi euro.',rgL);
+mpart('auvjaam','Auvere elektrijaam','Auvere jaam ›',27.8895,59.2722,.95,11,'Eesti uusim põlevkivielektrijaam, võimsus 270 MW. Põlevkivi kõrval põletab see uttegaasi ja puitu. 2025. aastal tootis jaam 985 GWh, umbes 19% Eestis toodetud elektrist. Korstnast läheb välja suitsugaas koos CO₂-ga. Kogu Enefit Power kulutas 2022. aastal heitmekvootide ostmiseks üle poole miljardi euro.',rgL);
 mpart('eej','Eesti elektrijaam','Eesti EJ',27.9028,59.2628,.5,11,'Põlevkivielektrijaam vahetult Auvere kõrval, 700 MW juhitavat võimsust. Vanemad plokid põletavad põlevkivi tolmuna, 8. plokil on kaks keevkihtkatelt. Enefit Poweri vanemaid jaamu hoitakse valdavalt reservis: need töötavad siis, kui pääsevad turule või kui seda nõuab saarteenus. Jaama nimi on Eesti elektrijaam; Estonia on kaevandus, kust põlevkivi tuleb.',rgL);
 mpart('pumpla','tuhapumpla','tuhapumpla',27.8795,59.2772,.25,9,'Keskkonnaloa järgi viiakse Auvere tuhk pneumaatiliselt elektrifiltrite kõrval asuvasse tuhapumplasse. Seal segatakse see transpordiveega ja pumbatakse Eesti elektrijaama tuhaväljale. Asukoht kaardil on ligikaudne.',rgL);
 mpart('tuhavali','tuhaväli','tuhaväli',...G0.tuha,.6,16,'Eesti elektrijaama tuhaväli võtab vastu ka Auvere jaama ja õlitööstuse tuha. Tuhk veetakse sinna veega, selginenud vesi suunatakse jaama tagasi. Tuhaväli hõlmab üle 9 km². Ida-Virumaa elektrijaamade tuhaväljadele on kogunenud üle 300 miljoni tonni tuhka. Asukoht kaardil on ligikaudne.',rgL);
@@ -1214,9 +1218,9 @@ $('#leak').onclick=()=>{
 /* ---------- round 5: evidence ---------- */
 const CL=[
  {c:'Väliste soojusvahetite algne konstruktsioon oli vigane.',on:1,p:'bundle',w:'Enefit Poweri enda hinnang, mille Riigikontroll 2024. aastal kirja pani. Ettevõte asendas kõik neli uue konstruktsiooniga.'},
- {c:'Rikkeid põhjustasid edasi lükatud remondid.',on:0,p:'kolle',w:'Enefit Poweri juhatuse esimees nimetas seda võimaliku põhjusena 2024. aasta oktoobris ja algatas siseuurimise. Tulemust pole avaldatud.'},
+ {c:'Rikkeid põhjustasid edasi lükatud remondid.',on:0,p:'kolle',w:'Enefit Poweri juht nimetas seda võimaliku põhjusena 2024. aasta oktoobris ja ettevõte algatas siseuurimise (ERR). Tulemust avalikest allikatest ei leitud.'},
  {c:'Auvere pole ühelgi täisaastal jõudnud 92-protsendise projekteeritud töökindluseni.',on:1,p:'gen',w:'Parim täisaasta oli 2024: 89% (Eesti Energia aastaaruanne).'},
- {c:'2026. aasta augusti rike tulenes kehvast tööst suvise remondi ajal.',on:0,p:'lining',w:'Rike tuli päev pärast kolmekuulist remonti. See ajastus tõstatab küsimuse, aga ei tõenda põhjust.'},
+ {c:'2026. aasta augusti rike oli seotud suvise remondiga.',on:0,p:'lining',w:'Rike tuli päev pärast kolmekuulist remonti ja Postimees tõstis selle ajastuse pealkirja. Käitaja pole rikke põhjust avaldanud, nii et ajastus tõstatab küsimuse, aga ei vasta sellele.'},
  {c:'Oktoobris 2026 gaasikäikudest leitud erosiooni on põhjustanud tuhk, mida gaas on aastaid kaasas kandnud.',on:1,p:'gaskaik',w:'Nii seletab seda Enefit Power ise (ERR).'},
  {c:'Odava elektri ajal seismine ja kalli ajal taaskäivitamine kulutavad katelt kiiremini.',on:0,p:'kolle',w:'Jaam tõesti seiskub ja käivitub elektrihinna järgi, aga mõju kulumisele pole avaldatud.'},
  {c:'Ehitaja maksis 134 miljonit eurot leppetrahve.',on:1,p:'turbine',w:'106 miljonit kolmeaastase hilinemise ja 28 miljonit töökindluse garantii täitmata jätmise eest (Riigikontroll).'},
@@ -1238,7 +1242,7 @@ $('#again').onclick=()=>location.reload();
 const GL=[
  ['uttegaas','Uttegaas','Gaas, mis tekib põlevkiviõli tootmisel, kui põlevkivi kuumutatakse ilma õhu juurdepääsuta (utmine). Õlitehaste kõrvalsaadus, mida Auvere jaam põletab kütusena.'],
  ['keevkih','Keevkiht','Altpoolt puhutavas õhuvoolus hõljuv kütuse ja tuha kiht. See mullitab ja voolab nagu keev vedelik, sellest ka nimi, kuigi miski ei kee. Tsirkuleeriva keevkihiga katlas viib gaas osa tuhast koldest välja ja tsüklonid saadavad selle tagasi.'],
- ['töökindlus','Töökindlus','Osa ajast, mil jaam oli käitaja Enefit Poweri arvestuse järgi töövalmis. Seisak odavate hindade tõttu loetakse töövalmis ajaks, seega ei ütle näitaja, kui palju jaam tegelikult tootis.'],
+ ['töökindlus','Töökindlus','Enefit Poweri arvestatud näitaja: osa ajast, mil jaam ei olnud plaanivälises remondis. Plaaniline remont jäetakse arvestusest välja ja seisak odavate hindade tõttu loetakse töövalmis ajaks, seega ei ütle näitaja, kui palju jaam tegelikult tootis (Riigikontroll).'],
  ['sundseisak','Sundseisak','Plaaniväline seisak rikke tõttu, erinevalt plaanilisest remondist.'],
  ['saarteenus','Saarteenus','Teenus, millega Enefit Power tagab Eleringiga 1. detsembril 2025 sõlmitud saartalitluse lepingu järgi Eestile igal ajal 1036 MW juhitavat võimsust, ka siis, kui jaamad turule ei pääse.'],
  ['sünkroniseeri','Sünkroniseerimine','Elektrisüsteemide ühendamine nii, et need töötavad sama sagedusega. Balti riigid lahkusid 8. veebruaril 2025 Venemaa sagedusalast ja ühinesid 9. veebruaril Mandri-Euroopa sagedusalaga.'],
@@ -1427,7 +1431,7 @@ function gEnd(forced){
   let txt;
   if(early)txt='<b>Valehäire.</b> Leket veel polnud, kõikumine oli tavaline müra. Seisak maksis ikkagi jahtumise ja käivituse ehk viis päeva ilma toodanguta. Ettevaatus pole viga, aga tasuta see pole.';
   else if(forced)txt=`<b>Toru rebenes ja katel seiskus ise.</b> Juga oli selleks ajaks kahjustanud ${n} toru. Sellist lõppu operaator just vältida püüabki. Mängus lisab avarii kolm päeva.`;
-  else txt=`<b>Ülevaatus leidis ${n} kahjustatud toru.</b> ${hrs?`Leke algas ${hrs} tundi enne seda, kui katla seisma panid.`:'Panid katla seisma samas kuuetunnises vahemikus, mil leke algas.'} Mida kauem katel lekkega töötab, seda rohkem torusid juga kahjustab ja kahju ulatus selgub alles pärast jahtumist. Päriselus kasvas 2026. aastal kahenädalane hinnang kahel korral nelja- ja viienädalaseks seisakuks.`;
+  else txt=`<b>Ülevaatus leidis ${n} kahjustatud toru.</b> ${hrs?`Leke algas ${hrs} tundi enne seda, kui katla seisma panid.`:'Panid katla seisma samas kuuetunnises vahemikus, mil leke algas.'} Mida kauem katel lekkega töötab, seda rohkem torusid juga kahjustab ja kahju ulatus selgub alles pärast jahtumist. Päriselus kasvas 2026. aastal kahenädalane hinnang kahel korral nelja- ja viienädalaseks seisakuks, aga teisel põhjusel: alles jahtunud ja avatud katla juures otsustati teha rohkem tööd, kui alguses kavas oli.`;
   const w=x=>Math.min(100,x/30*100);
   const rows=[['Jahtumine',3],['Ülevaatus ja remont',rep],['Käivitus',2]].concat(forced?[['Avarii tagajärjed',3]]:[]);
   $('#hxres').innerHTML=`<p class="note">${pt}${txt}</p><div class="rows">${rows.map(([l,v])=>`<span>${l}</span><span class="t"><i class="a" style="width:${w(v)}%"></i></span><span class="n">${PV(v)}</span>`).join('')}<span><b>Kokku</b></span><span class="t"><i class="y" style="width:${w(tot)}%"></i></span><span class="n">${PV(tot)}</span></div>`;

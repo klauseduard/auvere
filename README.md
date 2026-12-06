@@ -3,7 +3,7 @@
 An educational browser game, in Estonian, about the failures of the Auvere oil
 shale power plant in Ida-Virumaa. The plant has one circulating fluidised bed
 boiler and one turbine, and it produced no electricity on 197 of the first 338
-days of 2026. The game uses a simplified 3D model of the plant to explain where
+days of 2026, about 86 of them because of failures. The game uses a simplified 3D model of the plant to explain where
 the failures happen, why a small defect stops the plant for weeks, and where
 Estonia's electricity comes from while Auvere stands still.
 
@@ -28,7 +28,8 @@ make parts of it outdated:
   ongoing, with the repair announced until 14 December 2026. When the plant is
   back, update the header („seis 4.12.2026”), the sixth fault of round 2
   („4. detsembril veel pooleli”), the three sentences that say „vähemalt
-  14. detsembrini”, the statistics („Kokku 197 päeva 338-st” and the 2026
+  14. detsembrini”, the day counts in the intro („197 päeval, neist umbes 86 päeval rikke
+  tõttu”) and in the statistics („Kokku 197 päeva 338-st” and the 2026
   calendar), and the December entry of round 3, whose duration is still
   unknown („vastust ei tea veel keegi”).
 - **The 2026 annual report.** Eesti Energia publishes its availability figure
